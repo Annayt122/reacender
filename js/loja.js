@@ -6,7 +6,6 @@ var CONFIG = {
   CAKTO_LIVRO2: 'https://pay.cakto.com.br/3an7tsw',   // Nós Dois de Novo  (R$ 47,90)
   CAKTO_LIVRO3: 'https://pay.cakto.com.br/39gyqvf',   // O Que a Menopausa Faz com o Seu Casamento (R$ 19,90)
   BIBLIOTECA: '',     // link da área de membros da Cakto ("Minha Biblioteca")
-  EMAIL: '[seu-email]'
 };
 /* ======================================================== */
 
@@ -66,12 +65,6 @@ var CONFIG = {
     else a.addEventListener('click', (e) => { e.preventDefault(); aviso('Área de membros ainda não configurada.'); });
   });
 
-  // e-mail de suporte
-  document.querySelectorAll('[data-email]').forEach((a) => {
-    a.textContent = CONFIG.EMAIL;
-    a.href = 'mailto:' + CONFIG.EMAIL;
-  });
-
   // menu do celular
   const burger = document.querySelector('.burger');
   if (burger) burger.addEventListener('click', () => document.querySelector('.mobile-menu').classList.toggle('aberto'));
@@ -92,18 +85,6 @@ var CONFIG = {
     mais.addEventListener('click', () => {
       document.querySelectorAll('.lista-av .extra').forEach((x) => x.classList.remove('extra'));
       mais.remove();
-    });
-  }
-
-  // formulário de contato
-  const form = document.getElementById('form');
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const f = e.target;
-      const corpo = 'Nome: ' + f.nome.value + '\nE-mail: ' + f.email.value + '\nPedido: ' + f.pedido.value + '\n\n' + f.msg.value;
-      location.href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent('Dúvida pelo site') + '&body=' + encodeURIComponent(corpo);
-      document.getElementById('ok').style.display = 'block';
     });
   }
 }
