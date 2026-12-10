@@ -6,6 +6,7 @@ var CONFIG = {
   CAKTO_LIVRO2: 'https://pay.cakto.com.br/3an7tsw',   // Nós Dois de Novo  (R$ 47,90)
   CAKTO_LIVRO3: 'https://pay.cakto.com.br/39gyqvf',   // O Que a Menopausa Faz com o Seu Casamento (R$ 19,90)
   BIBLIOTECA: '',     // link da área de membros da Cakto ("Minha Biblioteca")
+  FORMULARIO: '',     // link do Formspree (https://formspree.io/f/xxxx) que recebe as mensagens do formulário
 };
 /* ======================================================== */
 
@@ -85,6 +86,21 @@ var CONFIG = {
     mais.addEventListener('click', () => {
       document.querySelectorAll('.lista-av .extra').forEach((x) => x.classList.remove('extra'));
       mais.remove();
+    });
+  }
+  // formulário de contato
+  const form = document.getElementById('form');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!CONFIG.FORMULARIO) { aviso('Formulário ainda não configurado.'); return; }
+      const bt = form.querySelector('button'); bt.disabled = true;
+      try {
+        const r = await fetch(CONFIG.FORMULARIO, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!r.ok) throw 0;
+        form.reset(); document.getElementById('ok').style.display = 'block';
+      } catch (_) { aviso('Não foi possível enviar agora. Tente de novo em instantes.'); }
+      bt.disabled = false;
     });
   }
 }
