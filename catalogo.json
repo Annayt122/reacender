@@ -1,0 +1,148 @@
+{
+  "_leia": "Pacotes de cada livro. 'oferta' é o código da oferta na Cakto (o final do link pay.cakto.com.br/CODIGO). Pacote com 'oferta' vazia não aparece no site. A API da Cakto cobra uma oferta por vez, então cada combo e cada impresso precisa existir como produto próprio na Cakto. Pacote com 'fisico': true pede endereço no pagamento; o produto dele na Cakto precisa estar com 'Mostrar campos de endereço no checkout' ligado.",
+  "taxaServicoPadrao": 0.99,
+  "frete": {
+    "nome": "Correios, com código de rastreio",
+    "prazo": "5 a 15 dias úteis",
+    "embalagem": "Envelope discreto, sem o nome do livro por fora."
+  },
+  "livros": {
+    "desejado-de-novo": {
+      "chave": "CAKTO_LIVRO1",
+      "nome": "Desejado de Novo",
+      "autor": "James Mitchell",
+      "capa": "img/capa-desejado-de-novo.webp",
+      "pagina": "livro-desejado-de-novo.html",
+      "avaliacao": { "nota": "4,6", "total": 33 },
+      "pacotes": [
+        {
+          "id": "desejado-ebook",
+          "titulo": "E-book",
+          "descricao": "Livro, Caderno dos 30 Dias e cartilha. Leia no celular hoje à noite. Nada é enviado.",
+          "preco": 37.90,
+          "oferta": "quo54j7",
+          "itens": [
+            { "nome": "Desejado de Novo · e-book", "capa": "img/capa-desejado-de-novo.webp", "preco": 37.90 }
+          ]
+        },
+        {
+          "id": "desejado-combo-sarah",
+          "selo": "Melhor valor",
+          "titulo": "E-book + Livro da Sarah",
+          "descricao": "O seu plano e o lado dela da história. Nada é enviado.",
+          "preco": 52.80,
+          "de": 57.80,
+          "oferta": "",
+          "padrao": true,
+          "itens": [
+            { "nome": "Desejado de Novo · e-book", "capa": "img/capa-desejado-de-novo.webp", "preco": 37.90 },
+            { "nome": "O Que a Menopausa Faz com o Seu Casamento · Sarah Mitchell", "curto": "Livro da Sarah", "capa": "img/capa-menopausa-casamento.webp", "preco": 14.90, "de": 19.90 }
+          ]
+        },
+        {
+          "id": "desejado-impresso",
+          "titulo": "Livro impresso + E-book",
+          "descricao": "O livro na sua mão, em envelope discreto. O e-book chega hoje no seu e-mail.",
+          "preco": 87.90,
+          "oferta": "",
+          "fisico": true,
+          "itens": [
+            { "nome": "Desejado de Novo · livro impresso", "capa": "img/capa-desejado-de-novo.webp", "preco": 87.90 },
+            { "nome": "Desejado de Novo · e-book, caderno e cartilha", "curto": "E-book de brinde", "capa": "img/capa-desejado-de-novo.webp", "preco": 0, "de": 37.90 }
+          ]
+        }
+      ]
+    },
+    "nos-dois-de-novo": {
+      "chave": "CAKTO_LIVRO2",
+      "nome": "Nós Dois de Novo",
+      "autor": "James Mitchell",
+      "capa": "img/capa-nos-dois-de-novo.webp",
+      "pagina": "livro-nos-dois-de-novo.html",
+      "avaliacao": { "nota": "4,4", "total": 94 },
+      "pacotes": [
+        {
+          "id": "nosdois-ebook",
+          "titulo": "E-book",
+          "descricao": "Livro e bônus em PDF. Leia no celular, tablet ou computador. Nada é enviado.",
+          "preco": 47.90,
+          "oferta": "3an7tsw",
+          "itens": [
+            { "nome": "Nós Dois de Novo · e-book", "capa": "img/capa-nos-dois-de-novo.webp", "preco": 47.90 }
+          ]
+        },
+        {
+          "id": "nosdois-combo-sarah",
+          "selo": "Melhor valor",
+          "titulo": "E-book + Livro da Sarah",
+          "descricao": "Você lê o seu, ela lê o dela. Nada é enviado.",
+          "preco": 62.80,
+          "de": 67.80,
+          "oferta": "",
+          "padrao": true,
+          "itens": [
+            { "nome": "Nós Dois de Novo · e-book", "capa": "img/capa-nos-dois-de-novo.webp", "preco": 47.90 },
+            { "nome": "O Que a Menopausa Faz com o Seu Casamento · Sarah Mitchell", "curto": "Livro da Sarah", "capa": "img/capa-menopausa-casamento.webp", "preco": 14.90, "de": 19.90 }
+          ]
+        },
+        {
+          "id": "nosdois-impresso",
+          "titulo": "Livro impresso + E-book",
+          "descricao": "O livro na sua mão e o e-book com os bônus hoje no seu e-mail.",
+          "preco": 97.90,
+          "oferta": "",
+          "fisico": true,
+          "itens": [
+            { "nome": "Nós Dois de Novo · livro impresso", "capa": "img/capa-nos-dois-de-novo.webp", "preco": 97.90 },
+            { "nome": "Nós Dois de Novo · e-book e bônus", "curto": "E-book de brinde", "capa": "img/capa-nos-dois-de-novo.webp", "preco": 0, "de": 47.90 }
+          ]
+        }
+      ]
+    },
+    "menopausa-casamento": {
+      "chave": "CAKTO_LIVRO3",
+      "nome": "O Que a Menopausa Faz com o Seu Casamento",
+      "autor": "Sarah Mitchell",
+      "capa": "img/capa-menopausa-casamento.webp",
+      "pagina": "livro-menopausa-casamento.html",
+      "pacotes": [
+        {
+          "id": "menopausa-ebook",
+          "titulo": "E-book",
+          "descricao": "Livro e bônus em PDF. Leia no celular, tablet ou computador. Nada é enviado.",
+          "preco": 19.90,
+          "oferta": "39gyqvf",
+          "itens": [
+            { "nome": "O Que a Menopausa Faz com o Seu Casamento · e-book", "capa": "img/capa-menopausa-casamento.webp", "preco": 19.90 }
+          ]
+        },
+        {
+          "id": "menopausa-combo-james",
+          "selo": "Melhor valor",
+          "titulo": "E-book + Livro do James",
+          "descricao": "Você lê o seu, ele lê o dele. O mesmo mapa, dos dois lados. Nada é enviado.",
+          "preco": 47.80,
+          "de": 67.80,
+          "oferta": "",
+          "padrao": true,
+          "itens": [
+            { "nome": "O Que a Menopausa Faz com o Seu Casamento · e-book", "capa": "img/capa-menopausa-casamento.webp", "preco": 19.90 },
+            { "nome": "Nós Dois de Novo · James Mitchell", "curto": "Livro do James", "capa": "img/capa-nos-dois-de-novo.webp", "preco": 27.90, "de": 47.90 }
+          ]
+        },
+        {
+          "id": "menopausa-impresso",
+          "titulo": "Livro impresso + E-book",
+          "descricao": "O livro na sua mão, em envelope discreto. O e-book chega hoje no seu e-mail.",
+          "preco": 67.90,
+          "oferta": "",
+          "fisico": true,
+          "itens": [
+            { "nome": "O Que a Menopausa Faz com o Seu Casamento · livro impresso", "capa": "img/capa-menopausa-casamento.webp", "preco": 67.90 },
+            { "nome": "O Que a Menopausa Faz com o Seu Casamento · e-book e bônus", "curto": "E-book de brinde", "capa": "img/capa-menopausa-casamento.webp", "preco": 0, "de": 19.90 }
+          ]
+        }
+      ]
+    }
+  }
+}

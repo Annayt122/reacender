@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagamento · Reacender</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/loja.css">
+<link rel="stylesheet" href="css/checkout.css">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4518240721725434');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4518240721725434&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body class="ck-corpo">
+<a class="skip" href="#ck-etapa">Pular para o pagamento</a>
+<header class="ck-topo"><div class="in">
+  <a href="index.html" class="ck-logo">Reacender</a>
+  <a href="index.html#carrinho" class="ck-sacola" id="ck-sacola" aria-label="Voltar ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 8.5h15l-1.2 12.5H5.7z"/><path d="M8.5 8.5V6.8a3.5 3.5 0 017 0v1.7"/></svg></a>
+</div></header>
+
+<div class="ck-resbar" id="ck-resbar" hidden>
+  <button type="button" aria-expanded="false" aria-controls="ck-lado">
+    <span class="t">Resumo do pedido <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></span>
+    <span class="ck-resv"><s class="ck-de-total" hidden></s><b class="ck-valor-total"></b></span>
+  </button>
+</div>
+
+<div class="ck-grade">
+  <main class="ck-form"><div class="in" id="ck-etapa" tabindex="-1">
+
+    <noscript><div class="ck-alerta on">Para pagar aqui, ative o JavaScript do navegador. Ou volte para a <a href="index.html#livros">página dos livros</a>.</div></noscript>
+
+    <div class="ck-vazio" id="ck-vazio" hidden>
+      <h2>Seu carrinho está vazio</h2>
+      <p>Escolha um livro para continuar.</p>
+      <a class="gv-btn" href="index.html#livros">Ver os livros</a>
+    </div>
+
+    <p class="ck-av" id="ck-av" hidden></p>
+
+    <!-- O formulário só aparece com o JavaScript rodando, e os campos não têm "name": nada do cartão sai daqui sem passar pelo SDK da Cakto. -->
+    <form id="ck-form" novalidate hidden>
+      <section class="ck-sec" aria-labelledby="h-contato">
+        <h2 id="h-contato">Contato</h2>
+        <div class="ck-campo com-ic" data-campo="email">
+          <input id="email" type="email" autocomplete="email" inputmode="email" placeholder=" " maxlength="120" spellcheck="false" autocapitalize="off" aria-describedby="dica-email">
+          <label for="email">E-mail</label>
+          <button type="button" class="ck-q" aria-label="Para que serve o e-mail" aria-expanded="false">?</button>
+          <p class="dica" id="dica-email">O acesso ao livro chega neste e-mail. Pode ser um que só você abre.</p>
+          <p class="msg">Digite um e-mail válido.</p>
+        </div>
+      </section>
+
+      <section class="ck-sec" aria-labelledby="h-dados">
+        <h2 id="h-dados">Seus dados</h2>
+        <div class="ck-campo" data-campo="nome">
+          <input id="nome" type="text" autocomplete="name" placeholder=" " maxlength="120" autocapitalize="words">
+          <label for="nome">Nome completo</label>
+          <p class="msg">Digite nome e sobrenome.</p>
+        </div>
+        <div class="ck-campo com-ic" data-campo="cpf">
+          <input id="cpf" type="text" inputmode="numeric" autocomplete="off" placeholder=" " maxlength="14">
+          <label for="cpf">CPF</label>
+          <button type="button" class="ck-q" aria-label="Para que serve o CPF" aria-expanded="false">?</button>
+          <p class="dica">A plataforma de pagamento exige o CPF para gerar a cobrança.</p>
+          <p class="msg">Confira o CPF.</p>
+        </div>
+        <div class="ck-campo com-ic" data-campo="telefone">
+          <input id="telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder=" " maxlength="15">
+          <label for="telefone">Celular com DDD</label>
+          <button type="button" class="ck-q" aria-label="Para que serve o celular" aria-expanded="false">?</button>
+          <p class="dica">Só para falarmos com você se houver algum problema com o pedido.</p>
+          <p class="msg">Digite o celular com DDD.</p>
+        </div>
+      </section>
+
+      <section class="ck-sec" id="ck-entrega" aria-labelledby="h-entrega" hidden>
+        <h2 id="h-entrega">Entrega</h2>
+        <div class="ck-campo com-ic" data-campo="cep">
+          <input id="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder=" " maxlength="9">
+          <label for="cep">CEP</label>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg></span>
+          <p class="msg">Digite um CEP válido.</p>
+        </div>
+        <div class="ck-campo" data-campo="rua">
+          <input id="rua" type="text" autocomplete="address-line1" placeholder=" " maxlength="120">
+          <label for="rua">Endereço</label>
+          <p class="msg">Digite a rua.</p>
+        </div>
+        <div class="ck-dupla">
+          <div class="ck-campo" data-campo="numero">
+            <input id="numero" type="text" inputmode="text" autocomplete="off" placeholder=" " maxlength="15">
+            <label for="numero">Número</label>
+            <p class="msg">Digite o número (ou S/N).</p>
+          </div>
+          <div class="ck-campo" data-campo="complemento">
+            <input id="complemento" type="text" autocomplete="address-line2" placeholder=" " maxlength="60">
+            <label for="complemento">Complemento (opcional)</label>
+          </div>
+        </div>
+        <div class="ck-campo" data-campo="bairro">
+          <input id="bairro" type="text" autocomplete="off" placeholder=" " maxlength="80">
+          <label for="bairro">Bairro</label>
+          <p class="msg">Digite o bairro.</p>
+        </div>
+        <div class="ck-dupla uf">
+          <div class="ck-campo" data-campo="cidade">
+            <input id="cidade" type="text" autocomplete="address-level2" placeholder=" " maxlength="80">
+            <label for="cidade">Cidade</label>
+            <p class="msg">Digite a cidade.</p>
+          </div>
+          <div class="ck-campo" data-campo="uf">
+            <select id="uf" autocomplete="address-level1">
+              <option value=""></option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+            </select>
+            <label for="uf">Estado</label>
+            <p class="msg">Escolha.</p>
+          </div>
+        </div>
+        <h3 class="ck-h3">Forma de envio</h3>
+        <div class="ck-envio" id="ck-envio">Digite o CEP para ver a forma de envio.</div>
+      </section>
+
+      <section class="ck-sec" aria-labelledby="h-pag">
+        <h2 id="h-pag">Pagamento</h2>
+        <p class="ck-seguro">Todas as transações são seguras e criptografadas.</p>
+        <div class="ck-pag" role="radiogroup" aria-labelledby="h-pag">
+          <label class="ck-opc" data-opc="pix">
+            <input type="radio" name="metodo" value="pix">
+            <span class="r" aria-hidden="true"></span>
+            <span class="nome">Pix</span>
+            <span class="dir"><span class="ck-tag verde">Aprovação na hora</span><span class="bd bd-pix" aria-hidden="true" data-icone="pix"></span></span>
+          </label>
+          <div class="ck-corpo-opc" data-para="pix">
+            <div class="ck-pix-info"><span data-icone="pix" aria-hidden="true"></span><p>Ao clicar em <b>Pagar agora</b>, o código Pix e o QR Code aparecem nesta tela. A confirmação sai na hora, e o acesso chega no seu e-mail.</p></div>
+          </div>
+          <label class="ck-opc" data-opc="cartao">
+            <input type="radio" name="metodo" value="cartao">
+            <span class="r" aria-hidden="true"></span>
+            <span class="nome">Cartão de crédito</span>
+            <span class="dir" aria-hidden="true"><span class="bd bd-visa">VISA</span><span class="bd bd-master"><i></i><i></i></span><span class="bd bd-elo">elo</span></span>
+          </label>
+          <div class="ck-corpo-opc" data-para="cartao">
+            <div class="ck-campo com-ic" data-campo="cc-num">
+              <input id="cc-num" type="text" inputmode="numeric" autocomplete="cc-number" placeholder=" " maxlength="23">
+              <label for="cc-num">Número do cartão</label>
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="9" width="12" height="8.5" rx="1.5"/><path d="M6.8 9V6.6a3.2 3.2 0 016.4 0V9"/></svg></span>
+              <p class="msg">Confira o número do cartão.</p>
+            </div>
+            <div class="ck-campo" data-campo="cc-val">
+              <input id="cc-val" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder=" " maxlength="7">
+              <label for="cc-val">Validade (MM / AA)</label>
+              <p class="msg">Confira a validade.</p>
+            </div>
+            <div class="ck-campo com-ic" data-campo="cc-cvv">
+              <input id="cc-cvv" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder=" " maxlength="4">
+              <label for="cc-cvv">Código de segurança</label>
+              <button type="button" class="ck-q" aria-label="Onde fica o código de segurança" aria-expanded="false">?</button>
+              <p class="dica">Os 3 números no verso do cartão (no American Express, são 4 na frente).</p>
+              <p class="msg">Confira o código de segurança.</p>
+            </div>
+            <div class="ck-campo" data-campo="cc-nome">
+              <input id="cc-nome" type="text" autocomplete="cc-name" placeholder=" " maxlength="60" autocapitalize="characters" spellcheck="false">
+              <label for="cc-nome">Nome impresso no cartão</label>
+              <p class="msg">Digite o nome como está no cartão.</p>
+            </div>
+            <p class="ck-parc">Pagamento à vista, em 1x no cartão.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ck-fim" id="ck-fim" aria-hidden="true"></div>
+      <button type="submit" class="ck-pagar" id="ck-pagar">Pagar agora</button>
+      <div class="ck-alerta" id="ck-alerta" role="alert"></div>
+      <p class="ck-garantia"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5l5.5 2v4c0 3.5-2.4 6-5.5 7-3.1-1-5.5-3.5-5.5-7v-4z"/><path d="M5.5 8l1.8 1.8L10.8 6.3"/></svg><span><b>Garantia de 7 dias.</b> Se não for para você, devolvemos o seu dinheiro. Sem perguntas.</span></p>
+    </form>
+
+    <section id="ck-depois" hidden></section>
+
+    <footer class="ck-rodape">
+      <a href="politicas.html#reembolso">Política de reembolso</a>
+      <a href="politicas.html#entrega">Política de entrega</a>
+      <a href="politicas.html#privacidade">Privacidade</a>
+      <a href="politicas.html#termos">Termos de uso</a>
+      <a href="index.html#contato">Contato</a>
+    </footer>
+  </div></main>
+
+  <aside class="ck-lado" id="ck-lado" aria-label="Resumo do pedido"><div class="in" id="ck-resumo"></div></aside>
+</div>
+
+<script src="js/carrinho.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>
