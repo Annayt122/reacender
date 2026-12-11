@@ -646,7 +646,7 @@
     const valor = pix.valor != null && !Number.isNaN(Number(pix.valor)) ? Number(pix.valor) : totais().total;
     trocarTela('<div class="ck-pix">'
       + '<div class="ck-pix-cab"><span class="ic">' + RC.ICONE.pix + '</span><h2>Pague com Pix</h2><p class="valor">Valor: <b>' + RC.brl(valor) + '</b></p></div>'
-      + '<div class="ck-cola"><p class="ck-rot">Pix copia e cola</p><div class="ck-codigo"><span id="ck-codigo"></span></div>'
+      + '<div class="ck-cola"><p class="ck-rot">Pix copia e cola</p><div class="ck-codigo" id="ck-codigo"></div>'
       + '<button type="button" class="ck-copiar" id="ck-copiar">' + ICONES.copiar + '<span>Copiar código Pix</span></button></div>'
       + '<div class="ck-qrw"><p class="ck-rot">Ou leia o QR Code no app do banco</p><div class="ck-qr" id="ck-qr" role="img" aria-label="QR Code do Pix"></div></div>'
       + '<div class="ck-espera" role="status"><span class="ck-girando"></span><span id="ck-espera">Aguardando o pagamento…</span></div>'
